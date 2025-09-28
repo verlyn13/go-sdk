@@ -20,6 +20,7 @@ type MachineIdentityCredential = api.MachineIdentityAuthLoginResponse
 
 type Secret = models.Secret
 type SecretImport = models.SecretImport
+type Folder = models.Folder
 
 type APIError = errors.APIError
 type RequestError = errors.RequestError

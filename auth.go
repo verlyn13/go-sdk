@@ -28,6 +28,7 @@ type KubernetesAuthLoginOptions struct {
 type AuthInterface interface {
 	SetAccessToken(accessToken string)
 	GetAccessToken() string
+	ServiceTokenLogin(serviceToken string) (credential MachineIdentityCredential, err error)
 	UniversalAuthLogin(clientID string, clientSecret string) (credential MachineIdentityCredential, err error)
 	JwtAuthLogin(identityID string, jwt string) (credential MachineIdentityCredential, err error)
 	KubernetesAuthLogin(identityID string, serviceAccountTokenPath string) (credential MachineIdentityCredential, err error)
@@ -77,6 +78,39 @@ func (a *Auth) RevokeAccessToken() error {
 
 	return nil
 }
+
+func (a *Auth) ServiceTokenLogin(serviceToken string) (credential MachineIdentityCredential, err error) {
+	if serviceToken == "" {
+		serviceToken = os.Getenv(util.INFISICAL_SERVICE_TOKEN_ENV_NAME)
+		if serviceToken == "" {
+			serviceToken = os.Getenv("INFISICAL_TOKEN")
+		}
+	}
+
+	if serviceToken == "" {
+		return MachineIdentityCredential{}, errors.New("service token is required")
+	}
+
+	// Service tokens are self-contained JWTs that include all necessary auth info
+	// They don't require a separate authentication step, but we need to treat them
+	// as access tokens for the SDK to work properly
+	credential = MachineIdentityCredential{
+		AccessToken:       serviceToken,
+		ExpiresIn:         0,  // Service tokens don't expire in the same way
+		AccessTokenMaxTTL: 0,  // No max TTL for service tokens
+		TokenType:         "Bearer",
+	}
+
+	// Set the token directly as an access token
+	a.client.setAccessToken(
+		credential,
+		models.AccessTokenCredential{AccessToken: serviceToken},
+		util.SERVICE_TOKEN,
+	)
+
+	return credential, nil
+}
+
 func (a *Auth) UniversalAuthLogin(clientID string, clientSecret string) (credential MachineIdentityCredential, err error) {
 
 	if clientID == "" {

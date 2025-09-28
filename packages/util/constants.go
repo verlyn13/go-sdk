@@ -37,6 +37,9 @@ const (
 
 	// Access token:
 	INFISICAL_ACCESS_TOKEN_ENV_NAME = "INFISICAL_ACCESS_TOKEN"
+	
+	// Service token:
+	INFISICAL_SERVICE_TOKEN_ENV_NAME = "INFISICAL_TOKEN"
 
 	// AWS metadata service:
 	AWS_EC2_METADATA_TOKEN_URL             = "http://169.254.169.254/latest/api/token"
@@ -51,6 +54,7 @@ type AuthMethod string
 
 const (
 	ACCESS_TOKEN   AuthMethod = "ACCESS_TOKEN"
+	SERVICE_TOKEN  AuthMethod = "SERVICE_TOKEN"
 	UNIVERSAL_AUTH AuthMethod = "UNIVERSAL_AUTH"
 	GCP_ID_TOKEN   AuthMethod = "GCP_ID_TOKEN"
 	GCP_IAM        AuthMethod = "GCP_IAM"

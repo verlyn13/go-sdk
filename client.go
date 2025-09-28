@@ -367,7 +367,7 @@ func (c *InfisicalClient) handleTokenLifeCycle(context context.Context) {
 				clientCredential := c.credential
 				c.mu.RUnlock()
 
-				if config.AutoTokenRefresh && authMethod != "" && authMethod != util.ACCESS_TOKEN {
+				if config.AutoTokenRefresh && authMethod != "" && authMethod != util.ACCESS_TOKEN && authMethod != util.SERVICE_TOKEN {
 
 					if !config.SilentMode && !warningPrinted && tokenDetails.AccessTokenMaxTTL != 0 && tokenDetails.ExpiresIn != 0 {
 						if tokenDetails.AccessTokenMaxTTL < 60 || tokenDetails.ExpiresIn < 60 {

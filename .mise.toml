@@ -1,0 +1,8 @@
+[tools]
+go = "latest"
+
+[tasks]
+test = "go test ./..."
+lint = "golangci-lint run"
+build = "go build -o bin/app"
+run = "go run ."
